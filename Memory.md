@@ -121,14 +121,14 @@ code because it requires more traversals: `derec1(z)` does nothing if `z`
 does not have `AFREC` set, and otherwise decrements the counts of each of
 `z`'s descendants by one less than `z`'s reference count, then recurses.
 
-##### Invariant 1:
+##### Invariant 1
 At all times except during calls to `derec`, an object `z` that refers to
 an object marked `AFREC` is also marked `AFREC`. Equivalently, descendants
 of non-recursive objects are never recursive.
 
-__Assume__: Descendants are added only to objects not marked `AFREC`.
+__Assume:__ Descendants are added only to objects not marked `AFREC`.
 
-__Proof__: When `z` is created, it has no descendants, so the property
+__Proof:__ When `z` is created, it has no descendants, so the property
 holds. Three events can potentially falsify the invariant:
 - A new descendant is added to `z`. If `z` does not have `AFREC` set, then
   descendants cannot be added to it, by the assumption. If it does have
@@ -139,7 +139,7 @@ holds. Three events can potentially falsify the invariant:
   recurses. But then the flag will be removed for each descendant as well,
   and the invariant still holds.
 
-##### Invariant 2:
+##### Invariant 2
 The reference count of an object is equal to the sum over all referrers
 (with multiplicity) of either 1, if the referrer is the stack or an object
 not marked `AFREC`, or that object's reference count, if the referrer is
@@ -167,7 +167,8 @@ case.
   the function does as well.
 
 
-So, our assumptions about J's code base are:
+##### Conclusion
+Our assumptions about J's code base were:
 
 * Descendants are only added to objects marked `AFREC`.
 
