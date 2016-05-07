@@ -15,6 +15,7 @@ The current differences from the latest J804 binary release are any undocumented
 * `9!:64 y` **Query Architecture.** Returns numerical `64` or `32`
 * Fix wrong result from `_2 1  E.  1 2 _1 _2 1` and http://code.jsoftware.com/wiki/System/Interpreter/Bugs/Crashes#numeric_dyad_E._corrupts_memory
 * Fix crash from 
+
            verb=: 0:`NOUN@.(0=#)
            NOUN =: 'string',LF
            verb ''
