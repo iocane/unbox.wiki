@@ -2,6 +2,17 @@
 
 The current differences from the latest J804 binary release are any undocumented differences from the official source release plus:
 
+#### v0.3
+
+* Add `CONFIG_TALLOC` option. Setting it on Linux replaces malloc calls with talloc calls which allows freeing
+  the JT struct
+* Add `9!:66` which returns the address of the JT struct which can be read with the `15!:` family for advanced
+  usage
+* Add proof-of-concept csv reader.`X 16!:1 Y` reads a csv file into a boxed J table. `Y` is a boxed file name,
+  `X` is a literal list of column types, `'l'` for literal and `'n'` for numeric, e.g., `'lnn' 16!:1
+  <'data.csv'`
+
+
 #### v0.2
 
 * Allow unicode identifiers (UTF-8)
